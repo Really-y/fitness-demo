@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { @apply m-0 p-0 box-border; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    @apply bg-titan-black text-[#e8e8f0] leading-relaxed overflow-x-hidden;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-titan-black; }
+  ::-webkit-scrollbar-thumb { @apply bg-titan-cyan rounded-full; }
+
+  img { @apply max-w-full block; }
+  a { @apply no-underline text-inherit; }
+}
+
+@layer components {
+  .container-page {
+    @apply max-w-[1200px] mx-auto px-6;
+  }
+
+  .section-pad {
+    @apply py-24;
+  }
+
+  .section-label {
+    font-family: 'Oswald', sans-serif;
+    @apply text-[0.85rem] tracking-[4px] uppercase text-titan-cyan mb-3 block;
+  }
+
+  .section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2.4rem, 5.5vw, 4rem);
+    @apply leading-tight uppercase mb-5;
+  }
+
+  .section-sub {
+    @apply text-lg text-titan-text-dim max-w-[600px] mb-12;
+  }
+
+  .btn-base {
+    @apply inline-flex items-center gap-2.5 px-9 py-4 rounded-full font-bold text-[0.95rem] uppercase tracking-wider border-none cursor-pointer transition-all duration-300 relative overflow-hidden;
+  }
+
+  .btn-primary {
+    @apply btn-base bg-titan-cyan text-titan-black;
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+    @apply -translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply btn-base bg-transparent text-white border-2 border-white/25;
+  }
+  .btn-outline:hover {
+    @apply border-titan-cyan text-titan-cyan -translate-y-0.5;
+  }
+
+  .btn-dark {
+    @apply btn-base bg-white/10 text-white;
+    backdrop-filter: blur(10px);
+  }
+  .btn-dark:hover {
+    @apply bg-white/15 -translate-y-0.5;
+  }
+
+  .glass {
+    background: rgba(22, 22, 31, 0.7);
+    backdrop-filter: blur(16px);
+    @apply border border-white/5 rounded-xl;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #00d4ff, #00f0ff, #00d4ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
